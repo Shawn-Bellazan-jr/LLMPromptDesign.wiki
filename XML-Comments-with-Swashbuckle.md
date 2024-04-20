@@ -22,3 +22,41 @@ Here's a breakdown of the steps involved:
 
 * **Utilize Microsoft.CodeAnalysis.CSharp:**
 * Use the `SyntaxFactory` class to create the necessary XML comment syntax elements (e.g., ``, ``, `
+
+3. Example Implementation Snippet:
+```c#
+public static string GenerateXmlComments(OpenApiDocument document, string controllerName, string actionName)
+{
+    var operation = document.Paths
+        .FirstOrDefault(p => p.Key.Contains(controllerName))
+        ?.Operations
+        .FirstOrDefault(o => o.Key.ToString().Equals(actionName, StringComparison.OrdinalIgnoreCase))
+        ?.Value;
+
+    if (operation == null) return string.Empty;
+
+    var summary = SyntaxFactory.XmlSummaryElement(
+        SyntaxFactory.XmlText(operation.Summary ?? "No summary provided.")
+    );
+
+    var paramElements = operation.Parameters
+        .Select(p => SyntaxFactory.XmlParamElement(
+            SyntaxFactory.XmlNameAttribute(
+                SyntaxFactory.XmlName(p.Name)
+            ),
+            SyntaxFactory.XmlText(p.Description ?? "No description provided.")
+        ));
+
+    var returns = SyntaxFactory.XmlReturnsElement(
+        SyntaxFactory.XmlText(operation.Responses.FirstOrDefault().Value.Description ?? "No return description provided.")
+    );
+
+    var elements = new List<XmlNodeSyntax>() { summary };
+    elements.AddRange(paramElements);
+    elements.Add(returns);
+
+    return SyntaxFactory.XmlDocumentationComment(
+        SyntaxFactory.List(elements)
+    ).NormalizeWhitespace().ToFullString();
+}
+```
