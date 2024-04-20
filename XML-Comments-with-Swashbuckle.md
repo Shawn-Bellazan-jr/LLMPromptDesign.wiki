@@ -60,3 +60,20 @@ public static string GenerateXmlComments(OpenApiDocument document, string contro
     ).NormalizeWhitespace().ToFullString();
 }
 ```
+
+4. Integration and Usage:
+API or Command-Line Interface: Design your library to be used either as a standalone API or through a command-line interface.
+Input: The library should accept a Swagger/OpenAPI document and potentially additional parameters like controller/action names or specific formatting options.
+Output: The generated XML comment strings can be either returned directly or written to files.
+5. Additional Considerations:
+Error handling: Implement proper error handling mechanisms to deal with invalid Swagger/OpenAPI documents or unexpected scenarios.
+Customization: Consider providing options for customization, such as:
+XML comment formatting style.
+Filtering specific controllers, actions, or parameters.
+Adding custom tags or annotations to the generated comments.
+Testing: Implement unit tests to ensure the library functions correctly and generates accurate XML comments.
+Further Exploration:
+Roslyn APIs: Dive deeper into the Roslyn APIs to explore advanced code generation and manipulation techniques.
+XML Documentation Comments: Learn about best practices and guidelines for writing effective XML documentation comments in C#.
+Swashbuckle Customization: Explore Swashbuckle's customization options to tailor the information extracted from the Swagger/OpenAPI document.
+By following these steps and incorporating your specific requirements, you can develop a valuable .NET library that automates the generation of C# XML comments based on Swagger/OpenAPI specifications, saving time and effort for developers.
