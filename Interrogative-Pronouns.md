@@ -1,4 +1,4 @@
-## Interrogative Pronouns: Asking the Right Questions
+## Asking the Right Questions
 
 **What are Interrogative Pronouns?**
 
