@@ -1,4 +1,4 @@
-## Demystifying Interrogative Pronouns and Determiners: Understanding the Difference
+## Understanding the Difference
 
 In the realm of grammar, it's easy to get tripped up by similar-sounding terms. Two such terms that often cause confusion are **interrogative pronouns** and **determiners**. While both relate to nouns in some way, they play distinct roles in sentence structure and meaning. Let's unravel the differences:
 
